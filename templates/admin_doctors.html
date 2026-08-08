@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Doctors{% endblock %}
+
+{% block content %}
+<h1>Manage Doctors</h1>
+
+<h3>Add New Doctor</h3>
+<form method="POST" style="border: 1px solid #ddd; padding: 15px; border-radius: 5px; margin-bottom: 30px;">
+    <input type="hidden" name="action" value="add">
+
+    <div class="form-group">
+        <label>Username:</label>
+        <input type="text" name="username" required>
+    </div>
+
+    <div class="form-group">
+        <label>Password:</label>
+        <input type="password" name="password" required>
+    </div>
+
+    <div class="form-group">
+        <label>Full Name:</label>
+        <input type="text" name="name" required>
+    </div>
+
+    <div class="form-group">
+        <label>Specialization:</label>
+        <input type="text" name="specialization" required>
+    </div>
+
+    <div class="form-group">
+        <label>Phone:</label>
+        <input type="text" name="phone" required>
+    </div>
+
+    <div class="form-group">
+        <label>Email:</label>
+        <input type="email" name="email" required>
+    </div>
+
+    <button type="submit" class="btn btn-success">Add Doctor</button>
+</form>
+
+<h3>All Doctors</h3>
+<form method="GET" style="margin-bottom: 15px;">
+    <input type="text" name="search" placeholder="Search by name or specialization"
+        value="{{ request.args.get('search', '') }}" style="padding: 8px; width: 300px;">
+    <button type="submit" class="btn">Search</button>
+    <a href="{{ url_for('admin_doctors') }}" class="btn">Clear</a>
+</form>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Specialization</th>
+            <th>Phone</th>
+            <th>Email</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for doctor in doctors %}
+        <tr>
+            <td>{{ doctor.id }}</td>
+            <td>{{ doctor.name }}</td>
+            <td>{{ doctor.specialization }}</td>
+            <td>{{ doctor.phone }}</td>
+            <td>{{ doctor.email }}</td>
+            <td>
+                <button
+                    onclick="editDoctor({{ doctor.id }}, '{{ doctor.name }}', '{{ doctor.specialization }}', '{{ doctor.phone }}', '{{ doctor.email }}')"
+                    class="btn">Edit</button>
+
+                <form method="POST" style="display: inline;">
+                    <input type="hidden" name="action" value="delete">
+                    <input type="hidden" name="doctor_id" value="{{ doctor.id }}">
+                    <button type="submit" class="btn btn-danger"
+                        onclick="return confirm('Are you sure?')">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<div id="editModal"
+    style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 30px; border: 2px solid #333; z-index: 1000;">
+    <h3>Edit Doctor</h3>
+    <form method="POST" id="editForm">
+        <input type="hidden" name="action" value="edit">
+        <input type="hidden" name="doctor_id" id="edit_doctor_id">
+
+        <div class="form-group">
+            <label>Full Name:</label>
+            <input type="text" name="name" id="edit_name" required>
+        </div>
+
+        <div class="form-group">
+            <label>Specialization:</label>
+            <input type="text" name="specialization" id="edit_specialization" required>
+        </div>
+
+        <div class="form-group">
+            <label>Phone:</label>
+            <input type="text" name="phone" id="edit_phone" required>
+        </div>
+
+        <div class="form-group">
+            <label>Email:</label>
+            <input type="email" name="email" id="edit_email" required>
+        </div>
+
+        <button type="submit" class="btn btn-success">Update</button>
+        <button type="button" class="btn btn-danger" onclick="closeEdit()">Cancel</button>
+    </form>
+</div>
+
+<div id="overlay"
+    style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 999;"
+    onclick="closeEdit()"></div>
+
+<script>
+    function editDoctor(id, name, specialization, phone, email) {
+        document.getElementById('edit_doctor_id').value = id;
+        document.getElementById('edit_name').value = name;
+        document.getElementById('edit_specialization').value = specialization;
+        document.getElementById('edit_phone').value = phone;
+        document.getElementById('edit_email').value = email;
+        document.getElementById('editModal').style.display = 'block';
+        document.getElementById('overlay').style.display = 'block';
+    }
+
+    function closeEdit() {
+        document.getElementById('editModal').style.display = 'none';
+        document.getElementById('overlay').style.display = 'none';
+    }
+</script>
+{% endblock %}

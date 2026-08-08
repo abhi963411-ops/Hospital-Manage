@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile{% endblock %}
+
+{% block content %}
+<h1>My Profile</h1>
+
+<form method="POST">
+    <div class="form-group">
+        <label>Full Name:</label>
+        <input type="text" name="name" value="{{ patient.name }}" required>
+    </div>
+
+    <div class="form-group">
+        <label>Age:</label>
+        <input type="number" name="age" value="{{ patient.age }}" required>
+    </div>
+
+    <div class="form-group">
+        <label>Gender:</label>
+        <select name="gender" required>
+            <option value="Male" {% if patient.gender=='Male' %}selected{% endif %}>Male</option>
+            <option value="Female" {% if patient.gender=='Female' %}selected{% endif %}>Female</option>
+            <option value="Other" {% if patient.gender=='Other' %}selected{% endif %}>Other</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Phone:</label>
+        <input type="text" name="phone" value="{{ patient.phone }}" required>
+    </div>
+
+    <div class="form-group">
+        <label>Email:</label>
+        <input type="email" name="email" value="{{ patient.email }}" required>
+    </div>
+
+    <div class="form-group">
+        <label>Address:</label>
+        <textarea name="address" rows="3" required>{{ patient.address }}</textarea>
+    </div>
+
+    <button type="submit" class="btn btn-success">Update Profile</button>
+</form>
+{% endblock %}

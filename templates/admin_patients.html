@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Patients{% endblock %}
+
+{% block content %}
+<h1>Manage Patients</h1>
+
+<form method="GET" style="margin-bottom: 15px;">
+    <input type="text" name="search" placeholder="Search by name or phone" value="{{ request.args.get('search', '') }}"
+        style="padding: 8px; width: 300px;">
+    <button type="submit" class="btn">Search</button>
+    <a href="{{ url_for('admin_patients') }}" class="btn">Clear</a>
+</form>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Gender</th>
+            <th>Phone</th>
+            <th>Email</th>
+            <th>Address</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for patient in patients %}
+        <tr>
+            <td>{{ patient.id }}</td>
+            <td>{{ patient.name }}</td>
+            <td>{{ patient.age }}</td>
+            <td>{{ patient.gender }}</td>
+            <td>{{ patient.phone }}</td>
+            <td>{{ patient.email }}</td>
+            <td>{{ patient.address }}</td>
+            <td>
+                <button
+                    onclick="editPatient({{ patient.id }}, '{{ patient.name }}', {{ patient.age }}, '{{ patient.gender }}', '{{ patient.phone }}', '{{ patient.email }}', '{{ patient.address }}')"
+                    class="btn">Edit</button>
+
+                <form method="POST" style="display: inline;">
+                    <input type="hidden" name="action" value="delete">
+                    <input type="hidden" name="patient_id" value="{{ patient.id }}">
+                    <button type="submit" class="btn btn-danger"
+                        onclick="return confirm('Are you sure?')">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<div id="editModal"
+    style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 30px; border: 2px solid #333; z-index: 1000;">
+    <h3>Edit Patient</h3>
+    <form method="POST" id="editForm">
+        <input type="hidden" name="action" value="edit">
+        <input type="hidden" name="patient_id" id="edit_patient_id">
+
+        <div class="form-group">
+            <label>Full Name:</label>
+            <input type="text" name="name" id="edit_name" required>
+        </div>
+
+        <div class="form-group">
+            <label>Age:</label>
+            <input type="number" name="age" id="edit_age" required>
+        </div>
+
+        <div class="form-group">
+            <label>Gender:</label>
+            <select name="gender" id="edit_gender" required>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Phone:</label>
+            <input type="text" name="phone" id="edit_phone" required>
+        </div>
+
+        <div class="form-group">
+            <label>Email:</label>
+            <input type="email" name="email" id="edit_email" required>
+        </div>
+
+        <div class="form-group">
+            <label>Address:</label>
+            <textarea name="address" id="edit_address" rows="3" required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-success">Update</button>
+        <button type="button" class="btn btn-danger" onclick="closeEdit()">Cancel</button>
+    </form>
+</div>
+
+<div id="overlay"
+    style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 999;"
+    onclick="closeEdit()"></div>
+
+<script>
+    function editPatient(id, name, age, gender, phone, email, address) {
+        document.getElementById('edit_patient_id').value = id;
+        document.getElementById('edit_name').value = name;
+        document.getElementById('edit_age').value = age;
+        document.getElementById('edit_gender').value = gender;
+        document.getElementById('edit_phone').value = phone;
+        document.getElementById('edit_email').value = email;
+        document.getElementById('edit_address').value = address;
+        document.getElementById('editModal').style.display = 'block';
+        document.getElementById('overlay').style.display = 'block';
+    }
+
+    function closeEdit() {
+        document.getElementById('editModal').style.display = 'none';
+        document.getElementById('overlay').style.display = 'none';
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Doctor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <br>
+    <center>
+        <h1>Add New Doctor</h1>
+        <a href="/admin/doctors"><button>Back to Doctors</button></a>
+        <a href="/logout"><button>Logout</button></a>
+        <br><br>
+
+        <form method="POST">
+            Email: <input type="email" name="email" required><br><br>
+            Password: <input type="password" name="password" required minlength="7"><br><br>
+            Name: <input type="text" name="name" required><br><br>
+            Specialization: <input type="text" name="specialization" required><br><br>
+            Contact: <input type="text" name="contact"><br><br>
+            <button type="submit">Add Doctor</button>
+        </form>
+    </center>
+</body>
+
+</html>

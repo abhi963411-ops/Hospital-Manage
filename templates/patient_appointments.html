@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}My Appointments{% endblock %}
+
+{% block content %}
+<h1>My Appointments</h1>
+
+<table>
+    <thead>
+        <tr>
+            <th>Doctor</th>
+            <th>Specialization</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for appointment in appointments %}
+        <tr>
+            <td>{{ appointment.doctor.name }}</td>
+            <td>{{ appointment.doctor.specialization }}</td>
+            <td>{{ appointment.date }}</td>
+            <td>{{ appointment.time.strftime('%H:%M') }}</td>
+            <td>{{ appointment.status }}</td>
+            <td>
+                {% if appointment.status == 'Booked' %}
+                <form method="POST" style="display: inline;"
+                    onsubmit="return confirm('Are you sure you want to cancel this appointment?');">
+                    <input type="hidden" name="appointment_id" value="{{ appointment.id }}">
+                    <button type="submit" class="btn btn-danger">Cancel</button>
+                </form>
+                {% else %}
+    
+                {% endif %}
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="6">No appointments found</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Browse Doctors{% endblock %}
+
+{% block content %}
+<h1>Browse Doctors</h1>
+
+<h3>Filter by Specialization</h3>
+<form method="GET">
+    <select name="specialization" onchange="this.form.submit()">
+        <option value="">All Specializations</option>
+        {% for spec in specializations %}
+        <option value="{{ spec }}" {% if spec==selected_specialization %}selected{% endif %}>{{ spec }}</option>
+        {% endfor %}
+    </select>
+</form>
+
+<h3>Available Doctors</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Specialization</th>
+            <th>Phone</th>
+            <th>Email</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for doctor in doctors %}
+        <tr>
+            <td>{{ doctor.name }}</td>
+            <td>{{ doctor.specialization }}</td>
+            <td>{{ doctor.phone }}</td>
+            <td>{{ doctor.email }}</td>
+            <td>
+                <a href="{{ url_for('patient_book', doctor_id=doctor.id) }}" class="btn">Book Appointment</a>
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="5">No doctors available</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Appointments{% endblock %}
+
+{% block content %}
+<h1>Manage Appointments</h1>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Patient</th>
+            <th>Doctor</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for appointment in appointments %}
+        <tr>
+            <td>{{ appointment.id }}</td>
+            <td>{{ appointment.patient.name }}</td>
+            <td>{{ appointment.doctor.name }}</td>
+            <td>{{ appointment.date.strftime('%Y-%m-%d') }}</td>
+            <td>{{ appointment.time.strftime('%H:%M') }}</td>
+            <td>
+                {% if appointment.status == 'Booked' %}
+                <span style="color: green; font-weight: bold;">{{ appointment.status }}</span>
+                {% elif appointment.status == 'Completed' %}
+                <span style="color: blue; font-weight: bold;">{{ appointment.status }}</span>
+                {% else %}
+                <span style="color: red; font-weight: bold;">{{ appointment.status }}</span>
+                {% endif %}
+            </td>
+            <td>
+                {% if appointment.status == 'Booked' %}
+                <form method="POST" style="display: inline;">
+                    <input type="hidden" name="action" value="cancel">
+                    <input type="hidden" name="appointment_id" value="{{ appointment.id }}">
+                    <button type="submit" class="btn"
+                        onclick="return confirm('Cancel this appointment?')">Cancel</button>
+                </form>
+                {% endif %}
+
+                <form method="POST" style="display: inline;">
+                    <input type="hidden" name="action" value="delete">
+                    <input type="hidden" name="appointment_id" value="{{ appointment.id }}">
+                    <button type="submit" class="btn btn-danger"
+                        onclick="return confirm('Delete this appointment permanently?')">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% if appointments|length == 0 %}
+<p style="text-align: center; margin-top: 20px;">No appointments found.</p>
+{% endif %}
+
+{% endblock %}

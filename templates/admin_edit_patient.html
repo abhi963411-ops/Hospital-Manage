@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Patient</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <br>
+    <center>
+        <h1>Edit Patient</h1>
+        <a href="/admin/patients"><button>Back to Patients</button></a>
+        <a href="/logout"><button>Logout</button></a>
+        <br><br>
+
+        <form method="POST">
+            Name: <input type="text" name="name" value="{{ patient.name }}"><br><br>
+            Age: <input type="number" name="age" value="{{ patient.age }}"><br><br>
+            Gender:
+            <select name="gender">
+                <option value="">Select</option>
+                <option value="Male" {% if patient.gender=='Male' %}selected{% endif %}>Male</option>
+                <option value="Female" {% if patient.gender=='Female' %}selected{% endif %}>Female</option>
+                <option value="Other" {% if patient.gender=='Other' %}selected{% endif %}>Other</option>
+            </select><br><br>
+            Contact: <input type="text" name="contact" value="{{ patient.contact }}"><br><br>
+            Address: <textarea name="address">{{ patient.address }}</textarea><br><br>
+            <button type="submit">Update Patient</button>
+        </form>
+    </center>
+</body>
+
+</html>

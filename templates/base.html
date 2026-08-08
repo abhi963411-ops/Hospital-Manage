@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Hospital Management System{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    {% if session.get('user_id') %}
+    <div class="navbar">
+        <strong>Hospital Management System</strong> |
+        <span>Welcome, {{ session.get('username') }} ({{ session.get('role')|title }})</span> |
+
+        {% if session.get('role') == 'admin' %}
+        <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('admin_doctors') }}">Doctors</a>
+        <a href="{{ url_for('admin_patients') }}">Patients</a>
+        <a href="{{ url_for('admin_appointments') }}">Appointments</a>
+        {% elif session.get('role') == 'doctor' %}
+        <a href="{{ url_for('doctor_dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('doctor_appointments') }}">Appointments</a>
+        {% elif session.get('role') == 'patient' %}
+        <a href="{{ url_for('patient_dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('patient_doctors') }}">Browse Doctors</a>
+        <a href="{{ url_for('patient_appointments') }}">My Appointments</a>
+        <a href="{{ url_for('patient_history') }}">Treatment History</a>
+        <a href="{{ url_for('patient_profile') }}">My Profile</a>
+        {% endif %}
+
+        <a href="{{ url_for('logout') }}" style="float: right;">Logout</a>
+    </div>
+    {% endif %}
+
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, message in messages %}
+        <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+</body>
+
+</html>

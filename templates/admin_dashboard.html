@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<h1>Admin Dashboard</h1>
+
+<div>
+    <div class="dashboard-card">
+        <h3>{{ total_doctors }}</h3>
+        <p>Total Doctors</p>
+    </div>
+
+    <div class="dashboard-card">
+        <h3>{{ total_patients }}</h3>
+        <p>Total Patients</p>
+    </div>
+
+    <div class="dashboard-card">
+        <h3>{{ total_appointments }}</h3>
+        <p>Total Appointments</p>
+    </div>
+</div>
+
+<div style="margin-top: 30px;">
+    <h3>Quick Links</h3>
+    <a href="{{ url_for('admin_doctors') }}" class="btn">Manage Doctors</a>
+    <a href="{{ url_for('admin_patients') }}" class="btn">Manage Patients</a>
+    <a href="{{ url_for('admin_appointments') }}" class="btn">View Appointments</a>
+</div>
+{% endblock %}

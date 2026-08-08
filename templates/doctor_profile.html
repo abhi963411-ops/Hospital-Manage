@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Profile</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <br>
+    <center>
+        <h1>My Profile</h1>
+        <a href="/doctor/dashboard"><button>Back to Dashboard</button></a>
+        <a href="/logout"><button>Logout</button></a>
+        <br><br>
+
+        {% with messages = get_flashed_messages() %}
+        {% if messages %}
+        {% for message in messages %}
+        <p>{{ message }}</p>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        <form method="POST">
+            Name: <input type="text" name="name" value="{{ doctor.name }}" required><br><br>
+            Specialization: <input type="text" name="specialization" value="{{ doctor.specialization }}"
+                required><br><br>
+            Contact: <input type="text" name="contact" value="{{ doctor.contact }}"><br><br>
+            <button type="submit">Update Profile</button>
+        </form>
+    </center>
+</body>
+
+</html>

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Treatment History{% endblock %}
+
+{% block content %}
+<h1>Treatment History</h1>
+
+<table>
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Doctor</th>
+            <th>Diagnosis</th>
+            <th>Prescription</th>
+            <th>Notes</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for appointment in appointments %}
+        <tr>
+            <td>{{ appointment.date }}</td>
+            <td>{{ appointment.time.strftime('%H:%M') }}</td>
+            <td>{{ appointment.doctor.name }}</td>
+            <td>{% if appointment.treatment %}{{ appointment.treatment.diagnosis }}{% else %}-{% endif %}</td>
+            <td>{% if appointment.treatment %}{{ appointment.treatment.prescription }}{% else %}-{% endif %}</td>
+            <td>{% if appointment.treatment %}{{ appointment.treatment.notes }}{% else %}-{% endif %}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="6">No treatment history found</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Doctor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <br>
+    <center>
+        <h1>Edit Doctor</h1>
+        <a href="/admin/doctors"><button>Back to Doctors</button></a>
+        <a href="/logout"><button>Logout</button></a>
+        <br><br>
+
+        <form method="POST">
+            Name: <input type="text" name="name" value="{{ doctor.name }}" required><br><br>
+            Specialization: <input type="text" name="specialization" value="{{ doctor.specialization }}"
+                required><br><br>
+            Contact: <input type="text" name="contact" value="{{ doctor.contact }}"><br><br>
+            <button type="submit">Update Doctor</button>
+        </form>
+    </center>
+</body>
+
+</html>
